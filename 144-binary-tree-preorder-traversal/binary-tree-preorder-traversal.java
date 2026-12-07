@@ -15,16 +15,22 @@
  */
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> list=new ArrayList<>();
-        helper(root,list);
-        return list;
-        
+        List<Integer> ans=new ArrayList<>();
+
+        pre(root,ans);
+
+        return ans;
     }
-    public void helper(TreeNode root,List<Integer>list){
-    if(root == null)
-    return;
-    list.add(root.val);
-    helper(root.left,list);
-    helper(root.right,list);
+    public void pre(TreeNode root,List<Integer>list){
+        if(root==null){
+            return ;
+        }
+        list.add(root.val);
+        pre(root.left,list);
+
+        pre(root.right,list);
+
+
+
     }
 }
